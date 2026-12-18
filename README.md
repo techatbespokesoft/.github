@@ -21,10 +21,10 @@ the organization that does not have its own.
 
 | Repository | Category | Status |
 |---|---|---|
-| [Tailor](https://github.com/techatbespokesoft/tailor) | Design system | v0.1 |
-| [Atelier](https://github.com/techatbespokesoft/atelier) | Admin console starter | v0.1 |
+| [bespoke-ui](https://github.com/techatbespokesoft/bespoke-ui) | Design system | v0.1 |
+| [admin-dashboard-starter](https://github.com/techatbespokesoft/admin-dashboard-starter) | Template | v0.1 |
 | [besonic-mcp](https://github.com/techatbespokesoft/besonic-mcp) | Distribution client | v0.1, waiting for the hosted endpoint |
-| [bespoke-agent-skills](https://github.com/techatbespokesoft/bespoke-agent-skills) | Workflow skills | v0.1 |
+| [bespoke-skills](https://github.com/techatbespokesoft/bespoke-skills) | Workflow skills | v0.1 |
 | [bespoke-actions](https://github.com/techatbespokesoft/bespoke-actions) | Engineering tooling | v0.1 |
 
 ## Install

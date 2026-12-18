@@ -5,6 +5,10 @@ All notable changes to this repository are documented here. Format follows
 
 ## Unreleased
 
+### Changed
+
+- Repository index and naming rules use the final repository names.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

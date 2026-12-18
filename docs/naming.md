@@ -3,9 +3,9 @@
 ## Repositories
 
 - Lowercase, words separated by hyphens.
-- Flagship projects use a tailoring codename: `tailor` (design system), `atelier` (admin console
-  starter). Titles capitalise the codename: Tailor, Atelier.
-- Utilities use the `bespoke-` prefix: `bespoke-actions`, `bespoke-agent-skills`.
+- Utilities and libraries use the `bespoke-` prefix: `bespoke-ui`, `bespoke-actions`,
+  `bespoke-skills`.
+- Templates end in `-starter`: `admin-dashboard-starter`.
 - Product integrations use the product name: `<product>-mcp`, `<product>-sdk`.
 
 ## Branches
