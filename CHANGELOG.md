@@ -5,10 +5,6 @@ All notable changes to this repository are documented here. Format follows
 
 ## Unreleased
 
-### Changed
-
-- Repository index and naming rules use the final repository names.
-
 ## [0.1.0] - 2026-12-18
 
 ### Added
@@ -16,3 +12,7 @@ All notable changes to this repository are documented here. Format follows
 - Organization profile and public repository index.
 - Contributing guide, security policy, naming conventions and glossary.
 - `scripts/check-docs.mjs`: relative link and style checker for Markdown, with tests.
+
+### Changed
+
+- Repository index and naming rules use the final repository names.
