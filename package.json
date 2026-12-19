@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "lint": "eslint .",
+    "index": "node scripts/build-index.mjs",
     "test": "node --test && node scripts/check-docs.mjs ."
   },
   "devDependencies": {

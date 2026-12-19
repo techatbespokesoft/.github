@@ -54,3 +54,27 @@ jobs:
             exit 1
           fi
           echo "All repositories passed."
+
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the repository index is current
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          node scripts/build-index.mjs --check
+          code=$?
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::GitHub API unavailable, index check skipped"
+            exit 0
+          fi
+          if [ "$code" -ne 0 ]; then
+            echo "::error::README index is stale. Run npm run index and commit the result."
+          fi
+          exit "$code"

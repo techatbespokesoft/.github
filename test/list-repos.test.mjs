@@ -11,17 +11,19 @@ const sample = `# x
 
 ## Public repository index
 
-| Repository | Category | Status |
+<!-- index:start -->
+| Repository | Description | Latest tag |
 |---|---|---|
-| [alpha](https://github.com/techatbespokesoft/alpha) | Tooling | v0.1 |
-| [beta-starter](https://github.com/techatbespokesoft/beta-starter/) | Template | v0.1 |
-| [ext](https://github.com/someone-else/ext) | External | v1 |
+| [alpha](https://github.com/techatbespokesoft/alpha) | Tooling | \`v0.1.0\` |
+| [beta-starter](https://github.com/techatbespokesoft/beta-starter/) | Template | none |
+| [ext](https://github.com/someone-else/ext) | External | \`v1.0.0\` |
+<!-- index:end -->
 
 ## Install
 | [late](https://github.com/techatbespokesoft/late) | After | v0 |
 `;
 
-test("reads names from the index table only", () => {
+test("reads names from the index table between the markers only", () => {
   assert.deepEqual(listRepos(sample), ["alpha", "beta-starter"]);
 });
 

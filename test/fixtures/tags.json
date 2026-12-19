@@ -1,0 +1,5 @@
+{
+  "alpha-ui": [{ "name": "v0.9.0" }, { "name": "v0.10.0" }, { "name": "v0.2.1" }],
+  "beta-starter": [],
+  "zeta-tool": [{ "name": "nightly" }]
+}
