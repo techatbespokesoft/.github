@@ -12,10 +12,13 @@ security policies, naming conventions and a glossary.
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
 | [docs/naming.md](docs/naming.md) | Repository, branch, tag and package naming |
 | [docs/glossary.md](docs/glossary.md) | Terms used across our repositories |
+| [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) | Default bug report and feature request forms |
+| [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | Default pull request description |
 | [scripts/check-docs.mjs](scripts/check-docs.mjs) | Checks that Markdown links resolve and style rules hold |
 
-GitHub applies `CONTRIBUTING.md` and `SECURITY.md` from this repository to every public repository in
-the organization that does not have its own.
+GitHub applies `CONTRIBUTING.md`, `SECURITY.md` and the issue and pull request templates from this
+repository to every public repository in the organization that does not have its own. The issue
+chooser links security reports to the security policy instead of a public issue.
 
 ## Public repository index
 
