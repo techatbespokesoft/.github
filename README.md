@@ -15,6 +15,8 @@ security policies, naming conventions and a glossary.
 | [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) | Default bug report and feature request forms |
 | [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | Default pull request description |
 | [scripts/check-docs.mjs](scripts/check-docs.mjs) | Checks that Markdown links resolve and style rules hold |
+| [scripts/list-repos.mjs](scripts/list-repos.mjs) | Prints the repository names from the index below |
+| [.github/workflows/docs-weekly.yml](.github/workflows/docs-weekly.yml) | Runs the docs checker on every public repository each week |
 
 GitHub applies `CONTRIBUTING.md`, `SECURITY.md` and the issue and pull request templates from this
 repository to every public repository in the organization that does not have its own. The issue
@@ -47,6 +49,17 @@ node scripts/check-docs.mjs path/to/other/repo
 ```
 
 It prints one line per problem (broken relative link, em dash, emoji) and exits non-zero if any exist.
+
+## Weekly docs check
+
+The `Weekly docs check` workflow runs every Monday at 02:00 UTC and can be started by hand from the
+Actions tab. It reads the repository names from the index table above, shallow-clones each public
+repository and runs `scripts/check-docs.mjs` on it. The job summary lists each repository with its
+problems, and the run fails if any repository has one. Add a repository to the index to include it.
+
+```bash
+node scripts/list-repos.mjs README.md
+```
 
 ## Roadmap
 

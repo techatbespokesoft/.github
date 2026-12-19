@@ -1,0 +1,56 @@
+name: Weekly docs check
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every public repository
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=()
+          {
+            echo "## Docs check"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          for name in $(node scripts/list-repos.mjs README.md); do
+            dir="repos/$name"
+            if ! git clone --quiet --depth 1 "https://github.com/techatbespokesoft/$name.git" "$dir"; then
+              echo "- \`$name\`: clone failed" >> "$GITHUB_STEP_SUMMARY"
+              failed+=("$name")
+              continue
+            fi
+            if out=$(node scripts/check-docs.mjs "$dir" 2>&1); then
+              echo "- \`$name\`: ok" >> "$GITHUB_STEP_SUMMARY"
+            else
+              failed+=("$name")
+              {
+                echo "- \`$name\`: problems found"
+                echo
+                echo '```'
+                echo "$out"
+                echo '```'
+                echo
+              } >> "$GITHUB_STEP_SUMMARY"
+              echo "::group::$name"
+              echo "$out"
+              echo "::endgroup::"
+            fi
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            echo "::error::Docs check failed for: ${failed[*]}"
+            exit 1
+          fi
+          echo "All repositories passed."
