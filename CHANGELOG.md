@@ -5,6 +5,24 @@ All notable changes to this repository are documented here. Format follows
 
 ## Unreleased
 
+## [1.4.0] - 2026-12-19
+
+### Added
+
+- `scripts/build-index.mjs` and `npm run index`: rebuilds the README repository index from the
+  GitHub API (name, description, latest tag), skipping forks, archived repositories and the profile
+  repository. `--check` exits 1 when the README is stale. Tests use fixture JSON, no network.
+- `index` job in the weekly workflow: runs the check with the workflow token and only warns when the
+  API cannot be reached.
+- Code owners convention per repository category in `docs/naming.md`, example file
+  `docs/examples/CODEOWNERS` with placeholder teams, and a test that parses it.
+
+### Changed
+
+- README index table sits between `index:start` and `index:end` markers and shows the description
+  and latest tag instead of category and status. `scripts/list-repos.mjs` test covers the markers.
+- README documents the index script and the code owners convention; roadmap updated.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added
