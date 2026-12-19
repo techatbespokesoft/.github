@@ -1,0 +1,27 @@
+# Example CODEOWNERS for a Bespoke public repository.
+# Copy to .github/CODEOWNERS and replace the placeholder teams.
+# The last matching pattern wins, so keep the catch-all first.
+
+# Every repository: maintainers review anything not matched below.
+*                       @your-org/maintainers
+
+# Every repository: CI, release and repository settings.
+/.github/               @your-org/maintainers @your-org/platform
+/package.json           @your-org/maintainers
+/package-lock.json      @your-org/maintainers
+
+# Every repository: docs can also be approved by the docs team.
+*.md                    @your-org/maintainers @your-org/docs
+/docs/                  @your-org/docs
+
+# Libraries (bespoke-*): public API and tests.
+/src/                   @your-org/library-owners
+/test/                  @your-org/library-owners
+
+# Templates (*-starter): the starter app and its mock API.
+/app/                   @your-org/template-owners
+/server/                @your-org/template-owners
+
+# Product integrations (<product>-mcp, <product>-sdk): client code and editor configs.
+/client/                @your-org/product-owners
+/configs/               @your-org/product-owners

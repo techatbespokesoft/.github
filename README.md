@@ -10,7 +10,8 @@ security policies, naming conventions and a glossary.
 | [profile/README.md](profile/README.md) | Organization profile shown on the GitHub org page |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose changes to any public repository |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
-| [docs/naming.md](docs/naming.md) | Repository, branch, tag and package naming |
+| [docs/naming.md](docs/naming.md) | Repository, branch, tag, code owner and package naming |
+| [docs/examples/CODEOWNERS](docs/examples/CODEOWNERS) | Example code owners file to copy into a repository |
 | [docs/glossary.md](docs/glossary.md) | Terms used across our repositories |
 | [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) | Default bug report and feature request forms |
 | [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | Default pull request description |
@@ -65,6 +66,14 @@ problems, and the run fails if any repository has one. Add a repository to the i
 ```bash
 node scripts/list-repos.mjs README.md
 ```
+
+## Code owners
+
+[docs/naming.md](docs/naming.md#code-owners) lists the code owner rules per repository category. Copy
+[docs/examples/CODEOWNERS](docs/examples/CODEOWNERS) to `.github/CODEOWNERS` in the target repository,
+delete the sections for other categories and replace the `@your-org/...` placeholders with real teams.
+`test/codeowners.test.mjs` checks that every rule in the example is a path pattern followed by at least
+one owner.
 
 ## Repository index
 
