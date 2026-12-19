@@ -5,6 +5,21 @@ All notable changes to this repository are documented here. Format follows
 
 ## Unreleased
 
+## [1.3.0] - 2026-12-19
+
+### Added
+
+- Shared issue forms (bug report, feature request), pull request template and an issue chooser
+  that sends security reports to `SECURITY.md`.
+- Weekly docs check workflow: runs `scripts/check-docs.mjs` on every repository in the index.
+- `scripts/list-repos.mjs`: prints the repository names from the README index, with tests.
+- Test that parses the issue forms and checks the required keys.
+
+### Changed
+
+- `yaml` added as a development dependency for the template test.
+- README documents the templates and the weekly check; roadmap updated.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

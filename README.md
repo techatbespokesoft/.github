@@ -63,6 +63,5 @@ node scripts/list-repos.mjs README.md
 
 ## Roadmap
 
-- Issue and pull request templates shared by all repositories.
-- Run the docs checker on every public repository from a scheduled workflow.
 - A `CODEOWNERS` convention per repository category.
+- Generate the repository index from the GitHub API.
