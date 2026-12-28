@@ -15,6 +15,8 @@ Thanks for taking the time to improve a Bespoke repository.
 4. Update `CHANGELOG.md` under `Unreleased`.
 5. Describe what changed and why. Link the issue.
 
+Maintainers cut releases with the checklist in [docs/releasing.md](docs/releasing.md).
+
 ## Style
 
 - English for code, comments and documentation.

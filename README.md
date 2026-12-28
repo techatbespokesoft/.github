@@ -13,6 +13,7 @@ security policies, naming conventions and a glossary.
 | [docs/naming.md](docs/naming.md) | Repository, branch, tag, code owner and package naming |
 | [docs/examples/CODEOWNERS](docs/examples/CODEOWNERS) | Example code owners file to copy into a repository |
 | [docs/glossary.md](docs/glossary.md) | Terms used across our repositories |
+| [docs/releasing.md](docs/releasing.md) | Release checklist: version, changelog, checks, tag, index refresh |
 | [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) | Default bug report and feature request forms |
 | [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | Default pull request description |
 | [scripts/check-docs.mjs](scripts/check-docs.mjs) | Checks that Markdown links resolve and style rules hold |
@@ -48,7 +49,10 @@ npm run lint
 npm test
 ```
 
-`npm test` runs the unit tests and then checks every Markdown file in this repository.
+`npm test` runs the unit tests and then checks every Markdown file in this repository. `npm run docs`
+runs only the Markdown check.
+
+To cut a release of any public repository, follow [docs/releasing.md](docs/releasing.md).
 
 ## Example
 
