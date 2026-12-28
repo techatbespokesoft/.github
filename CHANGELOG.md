@@ -5,6 +5,27 @@ All notable changes to this repository are documented here. Format follows
 
 ## Unreleased
 
+## [1.5.0] - 2026-12-28
+
+### Added
+
+- `labels.yml`: shared label set for every public repository (name, color, one-line description).
+- `scripts/check-labels.mjs`: reads the labels of each public repository through the GitHub API
+  with GET requests only and reports missing, different and extra labels. Extras are informational.
+  Exits 1 on a missing or different label, 2 when the API cannot be reached; `--json`, `--owner`
+  and `GITHUB_TOKEN` are supported. Tests validate `labels.yml` and use fixture JSON, no network.
+- `labels` job in the weekly workflow: runs the label check, writes the result to the job summary
+  and only warns.
+- `docs/releasing.md`: release checklist from version choice to index refresh, linked from the
+  README and `CONTRIBUTING.md`.
+- `npm run docs`: runs the Markdown check on its own.
+
+### Changed
+
+- `scripts/build-index.mjs` exports the repository listing so the index and the label check use the
+  same filter.
+- README documents the label check; roadmap updated.
+
 ## [1.4.0] - 2026-12-19
 
 ### Added

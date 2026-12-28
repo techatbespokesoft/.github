@@ -120,6 +120,6 @@ validates `labels.yml` and tests the comparison with fixture JSON, no network.
 
 ## Roadmap
 
-- A shared label set in `labels.yml` with a script that reports missing or different labels in each
-  public repository.
-- A release checklist in `docs/releasing.md`: version bump, changelog entry, tag, index refresh.
+- A `--repo <name>` option for `scripts/check-labels.mjs` to check a single repository.
+- A test that each public repository's `CHANGELOG.md` has an entry for its latest tag, run in the
+  weekly workflow.
