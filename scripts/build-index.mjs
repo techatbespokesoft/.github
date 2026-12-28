@@ -56,10 +56,10 @@ export function replaceIndex(markdown, table) {
   return `${markdown.slice(0, start + START.length)}\n${table}\n${markdown.slice(end)}`;
 }
 
-async function getJson(path, { token, fetchImpl }) {
+export async function getJson(path, { token, fetchImpl = fetch } = {}) {
   const headers = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "bespoke-org-github-index",
+    "User-Agent": "bespoke-org-github",
   };
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetchImpl(`${API}${path}`, { headers });
@@ -67,7 +67,8 @@ async function getJson(path, { token, fetchImpl }) {
   return res.json();
 }
 
-export async function fetchRows(owner, { token, fetchImpl = fetch } = {}) {
+// Lists the public source repositories of an owner, filtered by selectRepos.
+export async function fetchRepos(owner, { token, fetchImpl = fetch } = {}) {
   const repos = [];
   for (let page = 1; ; page++) {
     const batch = await getJson(
@@ -77,8 +78,12 @@ export async function fetchRows(owner, { token, fetchImpl = fetch } = {}) {
     repos.push(...batch);
     if (batch.length < 100) break;
   }
+  return selectRepos(repos, owner);
+}
+
+export async function fetchRows(owner, { token, fetchImpl = fetch } = {}) {
   const rows = [];
-  for (const r of selectRepos(repos, owner)) {
+  for (const r of await fetchRepos(owner, { token, fetchImpl })) {
     const tags = await getJson(`/repos/${owner}/${r.name}/tags?per_page=100`, { token, fetchImpl });
     rows.push({ name: r.name, url: r.html_url, description: r.description, tag: latestTag(tags) });
   }

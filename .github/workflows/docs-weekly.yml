@@ -78,3 +78,35 @@ jobs:
             echo "::error::README index is stale. Run npm run index and commit the result."
           fi
           exit "$code"
+
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compare repository labels with labels.yml
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          out=$(node scripts/check-labels.mjs 2>&1)
+          code=$?
+          echo "$out"
+          {
+            echo "## Labels check"
+            echo
+            echo '```'
+            echo "$out"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::GitHub API unavailable, labels check skipped"
+          elif [ "$code" -ne 0 ]; then
+            echo "::warning::Some repositories have missing or different labels. See the job summary."
+          fi
+          exit 0

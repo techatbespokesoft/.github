@@ -18,6 +18,8 @@ security policies, naming conventions and a glossary.
 | [scripts/check-docs.mjs](scripts/check-docs.mjs) | Checks that Markdown links resolve and style rules hold |
 | [scripts/list-repos.mjs](scripts/list-repos.mjs) | Prints the repository names from the index below |
 | [scripts/build-index.mjs](scripts/build-index.mjs) | Rebuilds the index below from the GitHub API |
+| [labels.yml](labels.yml) | Shared issue and pull request labels for every public repository |
+| [scripts/check-labels.mjs](scripts/check-labels.mjs) | Reports missing or different labels in each public repository |
 | [.github/workflows/docs-weekly.yml](.github/workflows/docs-weekly.yml) | Runs the docs checker on every public repository each week |
 
 GitHub applies `CONTRIBUTING.md`, `SECURITY.md` and the issue and pull request templates from this
@@ -91,6 +93,26 @@ exits 2 when the API cannot be reached. The `index` job of the weekly workflow r
 workflow token: a stale table fails the run, an API outage only adds a warning, so a network problem
 does not hide the docs results. The check is not part of CI on push because a tag pushed in another
 repository would fail unrelated changes here.
+
+## Labels
+
+[labels.yml](labels.yml) lists the labels every public repository should have: name, color (six hex
+digits without `#`) and a one-line description of at most 100 characters. `scripts/check-labels.mjs`
+reads the labels of each public repository through the GitHub API, using the same repository list as
+the index, and compares them with the file.
+
+```bash
+node scripts/check-labels.mjs            # one block per repository
+node scripts/check-labels.mjs --json     # machine-readable result
+```
+
+Names match without regard to case. A label that is missing or has another color or description
+exits 1. Labels that are not in the file are listed as extra for information only and do not fail.
+The script exits 2 when the API cannot be reached, accepts `--owner <name>` and `GITHUB_TOKEN`, and
+only sends GET requests: it never creates, edits or deletes a label. Fix differences in the
+repository settings on GitHub. The `labels` job of the weekly workflow runs it, writes the result to
+the job summary and only warns, so label drift never fails the run. `test/check-labels.test.mjs`
+validates `labels.yml` and tests the comparison with fixture JSON, no network.
 
 ## Roadmap
 

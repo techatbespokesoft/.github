@@ -1,0 +1,12 @@
+{
+  "alpha-ui": [
+    { "name": "bug", "color": "D73A4A", "description": "Something is not working" },
+    { "name": "Enhancement", "color": "a2eeef", "description": "New feature or request" },
+    { "name": "question", "color": "d876e3", "description": "Further information is requested" }
+  ],
+  "beta-starter": [
+    { "name": "bug", "color": "ee0701", "description": "Something is not working" },
+    { "name": "enhancement", "color": "a2eeef", "description": null }
+  ],
+  "zeta-tool": []
+}
